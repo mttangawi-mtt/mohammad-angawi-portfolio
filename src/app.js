@@ -42,15 +42,21 @@ function render(){
   <div>${t.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
   <div class="links"><a href="https://www.linkedin.com/in/mohammadangawi" target="_blank">LinkedIn</a><a href="https://www.behance.net/mohammadangawi" target="_blank">Behance</a><a href="https://x.com/mttangawi" target="_blank">X</a></div>
   <div class="hint">${t.hint}</div></div>`,0,0,0);
- const maw=el(`<div class="cover"><div class="frame"><img src="${IMG.mawCover}" alt="Mawqifi"></div><h2>${t.maw} <span class="alt">${t.mawAlt}</span></h2><span class="view">${t.view}</span></div>`,112,-8,-2);
- maw.onclick=()=>openCase('maw');
- const daa=el(`<div class="cover"><div class="frame"><img src="${IMG.daaCover}" alt="Da'a"></div><h2>${t.daa} <span class="alt">${t.daaAlt}</span></h2><span class="view">${t.view}</span></div>`,-112,10,2);
- daa.onclick=()=>openCase('daa');
+ PROJECTS.forEach((pr,i)=>{const slot=SLOTS[i%SLOTS.length];
+  const c=el(`<div class="cover"><div class="frame"><img src="${pr.cover}" alt="${pr.title.en}"></div><h2>${pr.title[lang]} <span class="alt">${pr.alt[lang]}</span></h2><span class="view">${t.view}</span></div>`,slot[0],slot[1],i%2?2:-2);
+  c.onclick=()=>openCase(pr.id)});
  el('',-11,-108,-2,'item frame-deco','width:min(660px,92vw);height:430px');
  el(`<div class="panel glass"><h2>${t.achTitle}</h2><div class="ach">${t.ach.map(a=>`<div>${a[0]}<small>${a[1]}</small></div>`).join('')}</div></div>`,-14,-112,-1);
  el(`<div class="panel glass"><h2>${t.toolsTitle}</h2><div>${t.tiles.map(x=>`<span class="tile">${x}</span>`).join('')}</div><p class="skills">${t.skills}</p></div>`,18,112,1);
 }
-const path=[[0,0],[112,-8],[-112,10],[-14,-112],[18,112],[0,0]];
+const SLOTS=[[112,-8],[-112,10],[112,42],[-112,-42],[150,18],[-150,-18]];
+const path=[[0,0],...PROJECTS.map((_,i)=>SLOTS[i%SLOTS.length]),[-14,-112],[18,112],[0,0]];
+function stopLabel(i){const w=T[lang].where;
+ if(i===0)return w.center;
+ if(i<=PROJECTS.length)return PROJECTS[i-1].title[lang];
+ if(i===PROJECTS.length+1)return w.ach;
+ if(i===PROJECTS.length+2)return w.tools;
+ return w.end}
 let cx=0,cy=0,tx=0,ty=0,scale=1;
 const where=document.getElementById('where'),fill=document.getElementById('fill');
 const smooth=t=>t*t*(3-2*t);
@@ -63,13 +69,13 @@ function loop(){
  tx=path[i][0]+(path[i+1][0]-path[i][0])*t;
  ty=path[i][1]+(path[i+1][1]-path[i][1])*t;
  scale=1-Math.sin(t*Math.PI)*0.07;
- where.textContent=T[lang].where[t<0.5?i:i+1];
+ where.textContent=stopLabel(t<0.5?i:i+1);
  cx+=(tx-cx)*0.045; cy+=(ty-cy)*0.045;
  world.style.transform=`translate(${-cx}vw,${-cy}vh) scale(${scale})`;
  requestAnimationFrame(loop);
 }
 const caseEl=document.getElementById('case'),caseInner=document.getElementById('caseInner');
-function openCase(k){caseInner.innerHTML=CASES[lang][k];caseEl.scrollTop=0;caseEl.classList.add('open');document.body.classList.add('locked')}
+function openCase(id){const pr=PROJECTS.find(x=>x.id===id);caseInner.innerHTML=pr.case[lang];caseEl.scrollTop=0;caseEl.classList.add('open');document.body.classList.add('locked')}
 document.getElementById('close').onclick=()=>{caseEl.classList.remove('open');document.body.classList.remove('locked')};
 addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('close').click()});
 document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';store.set('pf-lang',lang);render()};

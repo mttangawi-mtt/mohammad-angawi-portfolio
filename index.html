@@ -94,7 +94,7 @@ en:{dir:'ltr',logo:'Mohammad Angawi',accentName:'محمد عنقاوي',name:'Mo
  toolsTitle:'Tools & Skills',tiles:['Figma','FigJam','Canva','Excel','AI Tools'],
  skills:'User Research · Interviews · Heuristic Evaluation<br>Information Architecture · User Flows · Wireframing · Usability Testing',
  floatChips:['User Research','Interviews','Usability','Prototyping','Figma','HCI'],
- where:['Center','Right — Mawqifi',"Left — Da'a",'Up — Achievements','Down — Tools',"Center — Let's connect"],
+ where:{center:'Center',ach:'Up — Achievements',tools:'Down — Tools',end:"Center — Let's connect"},
  langBtn:'العربية',dark:'Dark',light:'Light'},
 ar:{dir:'rtl',logo:'محمد عنقاوي',accentName:'Mohammad Angawi',name:'محمد<br>عنقاوي',
  bio:'طالب تفاعل الإنسان مع الحاسب بجامعة أم القرى في مكة. أصمم تجارب حول الإنسان، مبنية على بحث المستخدم ومختبرة مع مستخدمين حقيقيين.',
@@ -105,13 +105,19 @@ ar:{dir:'rtl',logo:'محمد عنقاوي',accentName:'Mohammad Angawi',name:'م
  toolsTitle:'الأدوات والمهارات',tiles:['Figma','FigJam','Canva','Excel','أدوات الذكاء الاصطناعي'],
  skills:'بحث المستخدم · المقابلات · التقييم الإرشادي<br>معمارية المعلومات · تدفقات المستخدم · الهياكل الأولية · اختبار قابلية الاستخدام',
  floatChips:['بحث المستخدم','المقابلات','قابلية الاستخدام','النماذج الأولية','Figma','HCI'],
- where:['المركز','يمين — موقفي','يسار — دَعَة','فوق — الإنجازات','تحت — الأدوات','المركز — لنتواصل'],
+ where:{center:'المركز',ach:'فوق — الإنجازات',tools:'تحت — الأدوات',end:'المركز — لنتواصل'},
  langBtn:'English',dark:'النمط الداكن',light:'النمط الفاتح'}};
-const CASES={
-en:{maw:`<h2>Mawqifi <span class="alt">موقفي</span></h2><p class="sub">Peer-to-peer smart parking rental — owners list unused private spots, drivers book them in advance instead of circling the block.</p><img src="${IMG.mawCover}"><h3>The problem</h3><p>Drivers waste 10–20 minutes searching for parking, with no way to know availability or price in advance — while private spots sit empty nearby.</p><img src="${IMG.mawProblem}"><h3>My role &amp; research</h3><p>I ran 5 user interviews, analyzed 7 competitors, and ran 3 rounds of card sorting to shape the information architecture. Findings pointed to one need: certainty — a known spot, at a known price, before leaving.</p><h3>Design</h3><p>Search, booking, e-payment, and notifications in one calm flow, prototyped in Figma from mid to high fidelity.</p><img src="${IMG.mawScreens}"><h3>What I learned</h3><p>Research decisions made early — especially around trust and price clarity — shaped every screen that followed. Next step: usability testing with drivers and owners.</p>`,
-daa:`<h2>Da'a <span class="alt">دَعَة</span></h2><p class="sub">School transport safety — parents follow their children's trips live and arrive at peace of mind. A team project; I was part of the team responsible for the research phase.</p><img src="${IMG.daaCover}"><h3>The problem</h3><p>Parents hand their children to school transport with no visibility: no live location, no arrival estimate, no instant alerts when something changes.</p><img src="${IMG.daaParent}"><h3>Research</h3><p>Our team studied competitors, surveyed parents, and interviewed users to understand what reassurance actually looks like: live tracking, a trusted driver, and instant notifications.</p><h3>Design</h3><p>A calm parent experience — trip status at a glance, expected arrival time, and alerts that matter, designed in Figma with the team.</p><img src="${IMG.daaPhone}"><h3>What I learned</h3><p>Designing for trust means designing for the anxious moment, not the average one. Every research insight was tested against that standard.</p>`},
-ar:{maw:`<h2>موقفي <span class="alt">Mawqifi</span></h2><p class="sub">تأجير مواقف ذكي بين الأفراد: الملاك يعرضون مواقفهم الخاصة غير المستخدمة، والسائقون يحجزونها مسبقاً بدل الدوران بحثاً عن موقف.</p><img src="${IMG.mawCover}"><h3>المشكلة</h3><p>يضيع السائقون من ١٠ إلى ٢٠ دقيقة في البحث عن موقف، دون معرفة التوفر أو السعر مسبقاً، بينما تبقى مواقف خاصة فارغة بالقرب منهم.</p><img src="${IMG.mawProblem}"><h3>دوري والبحث</h3><p>أجريت ٥ مقابلات مع مستخدمين، وحللت ٧ منافسين، ونفذت ٣ جولات فرز بطاقات لبناء معمارية المعلومات. أشارت النتائج إلى حاجة واحدة: اليقين، موقف معروف بسعر معروف قبل الانطلاق.</p><h3>التصميم</h3><p>بحث وحجز ودفع إلكتروني وإشعارات في تدفق واحد هادئ، صممته كنموذج أولي في فيجما من الدقة المتوسطة إلى العالية.</p><img src="${IMG.mawScreens}"><h3>ما تعلمته</h3><p>قرارات البحث المبكرة، خصوصاً حول الثقة ووضوح السعر، شكّلت كل شاشة جاءت بعدها. الخطوة التالية: اختبار قابلية الاستخدام مع السائقين والملاك.</p>`,
-daa:`<h2>دَعَة <span class="alt">Da'a</span></h2><p class="sub">سلامة النقل المدرسي: يتابع الأهالي رحلات أبنائهم مباشرة ويصلون إلى الاطمئنان. مشروع جماعي، وكنت ضمن الفريق المسؤول عن مرحلة البحث.</p><img src="${IMG.daaCover}"><h3>المشكلة</h3><p>يسلّم الأهالي أبناءهم للنقل المدرسي دون أي رؤية: لا موقع مباشر، ولا وقت وصول متوقع، ولا تنبيهات فورية عند حدوث تغيير.</p><img src="${IMG.daaParent}"><h3>البحث</h3><p>درس فريقنا المنافسين، واستطلع آراء الأهالي، وقابل المستخدمين لفهم شكل الاطمئنان الحقيقي: تتبع مباشر، وسائق موثوق، وإشعارات فورية.</p><h3>التصميم</h3><p>تجربة هادئة للأهالي: حالة الرحلة بنظرة واحدة، ووقت الوصول المتوقع، وتنبيهات مهمة، صممناها في فيجما مع الفريق.</p><img src="${IMG.daaPhone}"><h3>ما تعلمته</h3><p>التصميم للثقة يعني التصميم للحظة القلق، لا للحظة العادية. كل نتيجة بحث اختبرناها بهذا المعيار.</p>`}};
+/* PROJECTS — to add a project later: copy one entry, change id/title/cover,
+   write its case study in both languages, and add the cover image.
+   It will appear in the world and camera path automatically. */
+const PROJECTS=[
+ {id:'maw',cover:IMG.mawCover,title:{en:'Mawqifi',ar:'موقفي'},alt:{en:'موقفي',ar:'Mawqifi'},
+  case:{en:`<h2>Mawqifi <span class="alt">موقفي</span></h2><p class="sub">Peer-to-peer smart parking rental — owners list unused private spots, drivers book them in advance instead of circling the block.</p><img src="${IMG.mawCover}"><h3>The problem</h3><p>Drivers waste 10–20 minutes searching for parking, with no way to know availability or price in advance — while private spots sit empty nearby.</p><img src="${IMG.mawProblem}"><h3>My role &amp; research</h3><p>I ran 5 user interviews, analyzed 7 competitors, and ran 3 rounds of card sorting to shape the information architecture. Findings pointed to one need: certainty — a known spot, at a known price, before leaving.</p><h3>Design</h3><p>Search, booking, e-payment, and notifications in one calm flow, prototyped in Figma from mid to high fidelity.</p><img src="${IMG.mawScreens}"><h3>What I learned</h3><p>Research decisions made early — especially around trust and price clarity — shaped every screen that followed. Next step: usability testing with drivers and owners.</p>`,
+        ar:`<h2>موقفي <span class="alt">Mawqifi</span></h2><p class="sub">تأجير مواقف ذكي بين الأفراد: الملاك يعرضون مواقفهم الخاصة غير المستخدمة، والسائقون يحجزونها مسبقاً بدل الدوران بحثاً عن موقف.</p><img src="${IMG.mawCover}"><h3>المشكلة</h3><p>يضيع السائقون من ١٠ إلى ٢٠ دقيقة في البحث عن موقف، دون معرفة التوفر أو السعر مسبقاً، بينما تبقى مواقف خاصة فارغة بالقرب منهم.</p><img src="${IMG.mawProblem}"><h3>دوري والبحث</h3><p>أجريت ٥ مقابلات مع مستخدمين، وحللت ٧ منافسين، ونفذت ٣ جولات فرز بطاقات لبناء معمارية المعلومات. أشارت النتائج إلى حاجة واحدة: اليقين، موقف معروف بسعر معروف قبل الانطلاق.</p><h3>التصميم</h3><p>بحث وحجز ودفع إلكتروني وإشعارات في تدفق واحد هادئ، صممته كنموذج أولي في فيجما من الدقة المتوسطة إلى العالية.</p><img src="${IMG.mawScreens}"><h3>ما تعلمته</h3><p>قرارات البحث المبكرة، خصوصاً حول الثقة ووضوح السعر، شكّلت كل شاشة جاءت بعدها. الخطوة التالية: اختبار قابلية الاستخدام مع السائقين والملاك.</p>`}},
+ {id:'daa',cover:IMG.daaCover,title:{en:"Da'a",ar:'دَعَة'},alt:{en:'دَعَة',ar:"Da'a"},
+  case:{en:`<h2>Da'a <span class="alt">دَعَة</span></h2><p class="sub">School transport safety — parents follow their children's trips live and arrive at peace of mind. A team project; I was part of the team responsible for the research phase.</p><img src="${IMG.daaCover}"><h3>The problem</h3><p>Parents hand their children to school transport with no visibility: no live location, no arrival estimate, no instant alerts when something changes.</p><img src="${IMG.daaParent}"><h3>Research</h3><p>Our team studied competitors, surveyed parents, and interviewed users to understand what reassurance actually looks like: live tracking, a trusted driver, and instant notifications.</p><h3>Design</h3><p>A calm parent experience — trip status at a glance, expected arrival time, and alerts that matter, designed in Figma with the team.</p><img src="${IMG.daaPhone}"><h3>What I learned</h3><p>Designing for trust means designing for the anxious moment, not the average one. Every research insight was tested against that standard.</p>`,
+        ar:`<h2>دَعَة <span class="alt">Da'a</span></h2><p class="sub">سلامة النقل المدرسي: يتابع الأهالي رحلات أبنائهم مباشرة ويصلون إلى الاطمئنان. مشروع جماعي، وكنت ضمن الفريق المسؤول عن مرحلة البحث.</p><img src="${IMG.daaCover}"><h3>المشكلة</h3><p>يسلّم الأهالي أبناءهم للنقل المدرسي دون أي رؤية: لا موقع مباشر، ولا وقت وصول متوقع، ولا تنبيهات فورية عند حدوث تغيير.</p><img src="${IMG.daaParent}"><h3>البحث</h3><p>درس فريقنا المنافسين، واستطلع آراء الأهالي، وقابل المستخدمين لفهم شكل الاطمئنان الحقيقي: تتبع مباشر، وسائق موثوق، وإشعارات فورية.</p><h3>التصميم</h3><p>تجربة هادئة للأهالي: حالة الرحلة بنظرة واحدة، ووقت الوصول المتوقع، وتنبيهات مهمة، صممناها في فيجما مع الفريق.</p><img src="${IMG.daaPhone}"><h3>ما تعلمته</h3><p>التصميم للثقة يعني التصميم للحظة القلق، لا للحظة العادية. كل نتيجة بحث اختبرناها بهذا المعيار.</p>`}}
+];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('pf-lang')||'en';
 const world=document.getElementById('world');
@@ -139,15 +145,21 @@ function render(){
   <div>${t.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
   <div class="links"><a href="https://www.linkedin.com/in/mohammadangawi" target="_blank">LinkedIn</a><a href="https://www.behance.net/mohammadangawi" target="_blank">Behance</a><a href="https://x.com/mttangawi" target="_blank">X</a></div>
   <div class="hint">${t.hint}</div></div>`,0,0,0);
- const maw=el(`<div class="cover"><div class="frame"><img src="${IMG.mawCover}" alt="Mawqifi"></div><h2>${t.maw} <span class="alt">${t.mawAlt}</span></h2><span class="view">${t.view}</span></div>`,112,-8,-2);
- maw.onclick=()=>openCase('maw');
- const daa=el(`<div class="cover"><div class="frame"><img src="${IMG.daaCover}" alt="Da'a"></div><h2>${t.daa} <span class="alt">${t.daaAlt}</span></h2><span class="view">${t.view}</span></div>`,-112,10,2);
- daa.onclick=()=>openCase('daa');
+ PROJECTS.forEach((pr,i)=>{const slot=SLOTS[i%SLOTS.length];
+  const c=el(`<div class="cover"><div class="frame"><img src="${pr.cover}" alt="${pr.title.en}"></div><h2>${pr.title[lang]} <span class="alt">${pr.alt[lang]}</span></h2><span class="view">${t.view}</span></div>`,slot[0],slot[1],i%2?2:-2);
+  c.onclick=()=>openCase(pr.id)});
  el('',-11,-108,-2,'item frame-deco','width:min(660px,92vw);height:430px');
  el(`<div class="panel glass"><h2>${t.achTitle}</h2><div class="ach">${t.ach.map(a=>`<div>${a[0]}<small>${a[1]}</small></div>`).join('')}</div></div>`,-14,-112,-1);
  el(`<div class="panel glass"><h2>${t.toolsTitle}</h2><div>${t.tiles.map(x=>`<span class="tile">${x}</span>`).join('')}</div><p class="skills">${t.skills}</p></div>`,18,112,1);
 }
-const path=[[0,0],[112,-8],[-112,10],[-14,-112],[18,112],[0,0]];
+const SLOTS=[[112,-8],[-112,10],[112,42],[-112,-42],[150,18],[-150,-18]];
+const path=[[0,0],...PROJECTS.map((_,i)=>SLOTS[i%SLOTS.length]),[-14,-112],[18,112],[0,0]];
+function stopLabel(i){const w=T[lang].where;
+ if(i===0)return w.center;
+ if(i<=PROJECTS.length)return PROJECTS[i-1].title[lang];
+ if(i===PROJECTS.length+1)return w.ach;
+ if(i===PROJECTS.length+2)return w.tools;
+ return w.end}
 let cx=0,cy=0,tx=0,ty=0,scale=1;
 const where=document.getElementById('where'),fill=document.getElementById('fill');
 const smooth=t=>t*t*(3-2*t);
@@ -160,13 +172,13 @@ function loop(){
  tx=path[i][0]+(path[i+1][0]-path[i][0])*t;
  ty=path[i][1]+(path[i+1][1]-path[i][1])*t;
  scale=1-Math.sin(t*Math.PI)*0.07;
- where.textContent=T[lang].where[t<0.5?i:i+1];
+ where.textContent=stopLabel(t<0.5?i:i+1);
  cx+=(tx-cx)*0.045; cy+=(ty-cy)*0.045;
  world.style.transform=`translate(${-cx}vw,${-cy}vh) scale(${scale})`;
  requestAnimationFrame(loop);
 }
 const caseEl=document.getElementById('case'),caseInner=document.getElementById('caseInner');
-function openCase(k){caseInner.innerHTML=CASES[lang][k];caseEl.scrollTop=0;caseEl.classList.add('open');document.body.classList.add('locked')}
+function openCase(id){const pr=PROJECTS.find(x=>x.id===id);caseInner.innerHTML=pr.case[lang];caseEl.scrollTop=0;caseEl.classList.add('open');document.body.classList.add('locked')}
 document.getElementById('close').onclick=()=>{caseEl.classList.remove('open');document.body.classList.remove('locked')};
 addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('close').click()});
 document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';store.set('pf-lang',lang);render()};
