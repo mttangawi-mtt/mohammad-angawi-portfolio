@@ -3,7 +3,8 @@
      Mohammad Angawi — personal portfolio (single spatial journey)
      One canvas/world, central hub, camera pans on scroll.
      Sections: hub · Mawqifi · Da'a · Educational Platforms
-               · Achievements · Tools · back to hub.
+               · Achievements · Certificates & Training · Tools
+               · back to hub.
      All text (EN/AR) lives in T + PROJECTS + PLATFORMS below.
      Images live in assets/. No decorative circles (owner rule):
      waves, light bands, streaks and offset frames instead.
@@ -22,7 +23,7 @@
 :root{--main:#BFD8CC;--bg:#E6F0EA;--accent:#5E8C7D;--ink:#23423C;--off:#FBFCFA;--glass:rgba(251,252,250,.55);--line:rgba(94,140,125,.45);--soft:rgba(35,66,60,.82)}
 body.dark{--main:#2E4F47;--bg:#0E1D19;--accent:#8FC1B0;--ink:#E6F0EA;--off:#16281F;--glass:rgba(22,40,31,.55);--line:rgba(143,193,176,.35);--soft:rgba(230,240,234,.82)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter','IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--ink);height:1350vh;overflow-x:hidden;transition:background .5s,color .5s}
+body{font-family:'Inter','IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--ink);height:1520vh;overflow-x:hidden;transition:background .5s,color .5s}
 body.locked{overflow:hidden}
 #viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#F4F9F5 0%,var(--bg) 45%,#D8E8DE 100%);transition:background .5s}
 body.dark #viewport{background:radial-gradient(120% 90% at 50% 20%,#1A2E27 0%,var(--bg) 50%,#08120F 100%)}
@@ -119,6 +120,35 @@ body.dark .streak{background:rgba(143,193,176,.7)}
 .mock-data .chart i{flex:1;border-radius:5px 5px 0 0;background:#3E8E7E}
 .mock-data .chart i.hot{background:#E8A33D}
 
+
+/* ---------- Certificates & Training section ---------- */
+.cert-panel{width:min(980px,94vw);padding:36px 38px 34px;text-align:center}
+.cert-panel h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(32px,5vw,48px)}
+[dir=rtl] .cert-panel h2{font-family:'IBM Plex Sans Arabic';font-weight:600}
+.cert-intro{color:var(--soft);font-size:clamp(14.5px,2vw,16.5px);line-height:1.7;max-width:620px;margin:8px auto 24px}
+.cert-grid{display:grid;grid-template-columns:1.22fr .88fr;gap:20px;text-align:start;align-items:start}
+.cert-col-label{font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:2px 2px 12px}
+.cert-list{display:flex;flex-direction:column;gap:14px}
+.cert-card{background:var(--off);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 18px 40px rgba(35,66,60,.13)}
+.cert-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.cert-issuer{font-weight:700;font-size:14px;letter-spacing:.4px}
+.cert-date{flex:none;font-size:12px;font-weight:700;padding:5px 11px;border-radius:8px;background:var(--main);color:var(--ink)}
+.cert-title{font-family:'IBM Plex Sans Arabic';font-size:20px;font-weight:700;line-height:1.55}
+.cert-gloss{color:var(--soft);font-size:13.5px;line-height:1.6;margin-top:4px}
+.cert-verify{display:inline-flex;align-items:center;min-height:40px;margin-top:14px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--accent);color:var(--ink);font-size:13.5px;font-weight:700;text-decoration:none;transition:background .25s,color .25s}
+.cert-verify:hover,.cert-verify:focus-visible{background:var(--accent);color:var(--off);outline:none}
+.train-list{display:flex;flex-direction:column;gap:10px}
+.train-row{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.train-name{font-weight:700;font-size:15.5px;line-height:1.5}
+.train-meta{color:var(--soft);font-size:13px;margin-top:2px}
+.train-meta b{color:var(--accent)}
+.community-card{margin-top:14px;background:linear-gradient(150deg,var(--main),var(--off));border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 18px 40px rgba(35,66,60,.13)}
+.community-name{font-family:'IBM Plex Sans Arabic';font-size:19px;font-weight:700;line-height:1.4}
+.community-name .alt{font-size:.68em;color:var(--accent);font-weight:600}
+.community-text{color:var(--soft);font-size:14px;line-height:1.75;margin-top:6px}
+.community-label{margin-top:18px}
+.community-badge{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:8px;background:var(--glass);border:1px solid var(--line)}
+
 /* ---------- Controls / HUD / overlay ---------- */
 #controls{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;transition:opacity .3s}
 body.locked #controls{opacity:0;pointer-events:none}
@@ -159,7 +189,7 @@ body.locked #controls{opacity:0;pointer-events:none}
 .btn-visit{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
 .btn-visit{background:var(--ink);color:var(--bg)}
 
-@media (prefers-reduced-motion:reduce){.item,.streak{animation:none}.plat-card{transition:none}}
+@media (prefers-reduced-motion:reduce){.item,.streak{animation:none}.plat-card,.cert-verify{transition:none}}
 @media(max-width:760px){
   #hub,.panel{padding:36px 22px}.tile{width:84px;height:84px}
   .plat-panel{padding:20px 16px 18px}
@@ -176,6 +206,28 @@ body.locked #controls{opacity:0;pointer-events:none}
   .plat-line{font-size:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .plat-nums span{font-size:11.5px;padding:4px 8px}
   .plat-intro{font-size:13.5px;line-height:1.6;margin:6px auto 14px}
+  .cert-panel{padding:14px 14px 12px}
+  .cert-panel h2{font-size:25px}
+  .cert-intro{display:none}
+  .cert-grid{grid-template-columns:1fr;gap:9px;margin-top:10px}
+  .cert-col-label{margin-bottom:5px;font-size:11px}
+  .community-label{margin-top:9px}
+  .cert-list{gap:8px}
+  .cert-card{padding:10px 13px;border-radius:16px}
+  .cert-top{margin-bottom:5px}
+  .cert-issuer{font-size:12.5px}
+  .cert-date{font-size:11px;padding:4px 9px}
+  .cert-title{font-size:14.5px;line-height:1.4}
+  .cert-gloss{display:none}
+  .cert-verify{min-height:30px;margin-top:6px;padding:5px 13px;font-size:12px}
+  .train-list{gap:7px}
+  .train-row{padding:7px 12px;border-radius:13px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .train-name{font-size:12.5px;line-height:1.35}
+  .train-meta{font-size:11.5px;flex:none;margin-top:0;text-align:end}
+  .community-card{margin-top:0;padding:10px 13px;border-radius:16px}
+  .community-name{font-size:15px}
+  .community-text{font-size:12px;line-height:1.55;margin-top:2px}
+  .community-badge{margin-top:6px;font-size:11px;padding:4px 9px}
   #logo{inset-inline-start:18px;font-size:17px}
   #year{display:none}
   #controls{top:auto;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -237,7 +289,14 @@ en:{dir:'ltr',logo:'Mohammad Angawi',accentName:'محمد عنقاوي',name:'Mo
  platOpen:'Tap for the story →',back:'← Back to platforms',
  visit:'Visit the platform ↗',
  whoTitle:"Who it's for",featTitle:'Inside the platform',
- where:{center:'Center',plat:'Down-right — Educational Platforms',ach:'Up — Achievements',tools:'Down — Tools',end:"Center — Let's connect"},
+ certTitle:'Certificates & Training',
+ certIntro:'Verified certificates with links, plus the programs and training behind the work.',
+ certLabel:'Certificates',trainingLabel:'Programs & Training',communityLabel:'Community',
+ verify:'Verify certificate ↗',
+ communityName:'مجتمع تفاعل',communityAlt:'Tafa3ol Community',
+ communityText:'Member of the Tafa3ol UX/HCI community. Attended the first «تجربة عمل» (Work Experience) meeting.',
+ communityBadge:'Attendance certificate · December 2026',
+ where:{center:'Center',plat:'Down-right — Educational Platforms',ach:'Up — Achievements',cert:'Up-right — Certificates & Training',tools:'Down — Tools',end:"Center — Let's connect"},
  langBtn:'العربية',dark:'Dark',light:'Light'},
 ar:{dir:'rtl',logo:'محمد عنقاوي',accentName:'Mohammad Angawi',name:'محمد<br>عنقاوي',
  bio:'طالب تفاعل الإنسان مع الحاسب بجامعة أم القرى في مكة. أصمم تجارب حول الإنسان، مبنية على بحث المستخدم ومختبرة مع مستخدمين حقيقيين.',
@@ -252,7 +311,14 @@ ar:{dir:'rtl',logo:'محمد عنقاوي',accentName:'Mohammad Angawi',name:'م
  platOpen:'اضغط للشرح ←',back:'العودة إلى المنصات →',
  visit:'زيارة المنصة ↗',
  whoTitle:'لمن هذه المنصة؟',featTitle:'ماذا فيها؟',
- where:{center:'المركز',plat:'يمين تحت — منصات تعليمية',ach:'فوق — الإنجازات',tools:'تحت — الأدوات',end:'المركز — لنتواصل'},
+ certTitle:'الشهادات والتدريب',
+ certIntro:'شهادات موثقة بروابط تحقق، والبرامج والتدريب الذي يقف خلف العمل.',
+ certLabel:'الشهادات',trainingLabel:'برامج وتدريب',communityLabel:'المجتمع',
+ verify:'التحقق من الشهادة ↗',
+ communityName:'مجتمع تفاعل',communityAlt:'Tafa3ol Community',
+ communityText:'عضو في مجتمع تفاعل لتجربة وواجهة المستخدم. حضرت اللقاء الأول من سلسلة «تجربة عمل».',
+ communityBadge:'شهادة حضور · ديسمبر 2026',
+ where:{center:'المركز',plat:'يمين تحت — منصات تعليمية',ach:'فوق — الإنجازات',cert:'يمين فوق — الشهادات والتدريب',tools:'تحت — الأدوات',end:'المركز — لنتواصل'},
  langBtn:'English',dark:'النمط الداكن',light:'النمط الفاتح'}};
 
 const PROJECTS=[
@@ -307,12 +373,37 @@ const PLATFORMS=[
   feats:{en:['Guided path: data idea → SQL → Excel → Power BI → dashboards','65 lessons with starter lessons marked per stage','8 labs: run SQL, fix formulas and DAX, choose charts','Dashboard design: KPIs, layout, filters, storytelling','A portfolio dashboard project at the end'],
          ar:['مسار موجه: فكرة البيانات ← SQL ← إكسل ← Power BI ← داشبورد','٦٥ درسًا مع تحديد دروس البداية الكافية من كل مرحلة','٨ مختبرات: تشغيل SQL، إصلاح صيغ وDAX، اختيار الرسوم','تصميم الداشبورد: مؤشرات KPI، التخطيط، الفلاتر، السرد','مشروع داشبورد للبورتفوليو في النهاية']}}
 ];
+
+/* Certificates: exact titles/dates/verification links (NMKKN).
+   The UI/UX bootcamp IS the first certificate — not duplicated.
+   Everything else is a program/training, never called a
+   certificate; KAUST is accepted/enrolled, not completed. */
+const CERTS=[
+ {title:'معسكر UI/UX المكثف مع AI (محدث لسوق 2026)',
+  gloss:{en:'Intensive UI/UX design bootcamp with AI, updated for the 2026 market',ar:'معسكر تصميم تجربة وواجهة المستخدم المكثف مع الذكاء الاصطناعي'},
+  issuer:{en:'NMKKN نُمكّن',ar:'NMKKN نُمكّن'},
+  date:{en:'September 2026',ar:'سبتمبر 2026'},
+  link:'https://nmkkn.com/certificates/49431066-e542-4fd8-965a-4e1b898b7e6e'},
+ {title:'من فكرة إلى بلقن: ابنِ أدواتك باستخدام Figma Agent',
+  gloss:{en:'From idea to plugin: build your own tools with Figma Agent',ar:'بناء أدواتك الخاصة باستخدام Figma Agent'},
+  issuer:{en:'NMKKN نُمكّن',ar:'NMKKN نُمكّن'},
+  date:{en:'October 2026',ar:'أكتوبر 2026'},
+  link:'https://nmkkn.com/certificates/d1e8eea0-11ba-4ff5-84db-f3af2c3dc8ba'}
+];
+const TRAINING=[
+ {name:{en:'Kodree UX/UI Designer Curriculum',ar:'منهج UX/UI Designer في كودري'},
+  meta:{en:'Training program · <b>3 months</b>',ar:'برنامج تدريبي · <b>٣ أشهر</b>'}},
+ {name:{en:'Rowad Bukra Leadership Program',ar:'برنامج رواد بكرة للقيادة'},
+  meta:{en:'Leadership training',ar:'تدريب قيادي'}},
+ {name:{en:'KAUST Academy — AI Specialization',ar:'أكاديمية كاوست — تخصص الذكاء الاصطناعي'},
+  meta:{en:'<b>Accepted</b> · 2026–2027',ar:'<b>مقبول</b> · 2026–2027'}}
+];
 </script>
 <script>
 /* ============================================================
    LOGIC — camera journey, language, theme, detail overlay.
    Path: center → Mawqifi → Da'a → Platforms → Achievements
-         → Tools → center. Each segment dwells, then glides;
+         → Certificates → Tools → center. Each segment dwells, then glides;
    camera lerps every frame so it floats after the scroll.
    Area positions are vw/vh from center; keep `path` and the
    el(...) coordinates in render() in sync.
@@ -353,7 +444,7 @@ function render(){
  const wave=w=>`<svg class="waves" width="${w}" height="220" viewBox="0 0 600 220" fill="none">${[0,1,2,3,4].map(i=>`<path d="M0 ${40+i*36} C 120 ${5+i*36}, 240 ${75+i*36}, 360 ${40+i*36} S 540 ${5+i*36}, 600 ${40+i*36}" stroke-width="1.4" opacity="${.55-i*.09}"/>`).join('')}</svg>`;
  [[-45,-55,640],[55,58,560],[-70,18,480],[70,-22,520],[0,82,600],[5,-88,600],[140,174,560],[-120,80,500]].forEach(a=>el(wave(a[2]),a[0],a[1],-4));
  [['HCI',-52,-34,120],['UX',58,44,110]].forEach(a=>el(a[0],a[1],a[2],-5,'item bigword',`font-size:${a[3]}px`));
- [['تجربة',-38,-42,26],['بحث',48,38,20],['تصميم',-58,52,22],['إنسان',62,-48,24],['تعلّم',108,104,24]].forEach(a=>el(a[0],a[1],a[2],-4,'item word',`font-size:${a[3]}px`));
+ [['تجربة',-38,-42,26],['بحث',48,38,20],['تصميم',-58,52,22],['إنسان',62,-48,24],['تعلّم',108,104,24],['شهادات',86,-158,24]].forEach(a=>el(a[0],a[1],a[2],-4,'item word',`font-size:${a[3]}px`));
  const chipPos=[[52,-26],[-55,-20],[40,55],[-45,30],[18,-58],[-25,62]];
  t.floatChips.forEach((c,i)=>el(`<span class="chip">${c}</span>`,chipPos[i][0],chipPos[i][1],i%2?4:-4));
  /* hub */
@@ -383,6 +474,25 @@ function render(){
  /* achievements + tools */
  el('',-11,-108,-2,'item frame-deco','width:min(660px,92vw);height:430px');
  el(`<div class="panel glass"><h2>${t.achTitle}</h2><div class="ach">${t.ach.map(a=>`<div>${a[0]}<small>${a[1]}</small></div>`).join('')}</div></div>`,-14,-112,-1);
+ /* certificates & training: up-right, beside achievements */
+ el('',CERT[0]+2,CERT[1]+3,1,'item frame-deco','width:min(1020px,96vw);height:min(600px,90vh)');
+ const certCards=CERTS.map(c=>`<div class="cert-card">
+    <div class="cert-top"><span class="cert-issuer">${c.issuer[lang]}</span><span class="cert-date">${c.date[lang]}</span></div>
+    <div class="cert-title" dir="rtl" lang="ar">${c.title}</div>
+    <div class="cert-gloss">${c.gloss[lang]}</div>
+    <a class="cert-verify" href="${c.link}" target="_blank" rel="noopener">${t.verify}</a></div>`).join('');
+ const trainRows=TRAINING.map(x=>`<div class="train-row"><div class="train-name">${x.name[lang]}</div><div class="train-meta">${x.meta[lang]}</div></div>`).join('');
+ el(`<div class="cert-panel glass"><h2>${t.certTitle}</h2><p class="cert-intro">${t.certIntro}</p>
+   <div class="cert-grid">
+     <div><div class="cert-col-label">${t.certLabel}</div><div class="cert-list">${certCards}</div></div>
+     <div><div class="cert-col-label">${t.trainingLabel}</div><div class="train-list">${trainRows}</div>
+       <div class="cert-col-label community-label">${t.communityLabel}</div>
+       <div class="community-card" style="margin-top:0">
+         <div class="community-name">${t.communityName} <span class="alt">${t.communityAlt}</span></div>
+         <p class="community-text">${t.communityText}</p>
+         <span class="community-badge">${t.communityBadge}</span>
+       </div></div>
+   </div></div>`,CERT[0],CERT[1],0,'item still');
  el(`<div class="panel glass"><h2>${t.toolsTitle}</h2><div>${t.tiles.map(x=>`<span class="tile">${x}</span>`).join('')}</div><p class="skills">${t.skills}</p></div>`,18,112,1);
 }
 
@@ -391,13 +501,16 @@ const SLOTS=[[112,-8],[-112,10]];
 /* Platforms sit in the world's bottom-right corner (يمين تحت):
    further right than Mawqifi and lower than Tools. */
 const PLAT=[140,128];
-const path=[[0,0],...PROJECTS.map((_,i)=>SLOTS[i%SLOTS.length]),PLAT,[-14,-112],[18,112],[0,0]];
+/* Certificates sit up-right, beside Achievements (يمين فوق). */
+const CERT=[128,-112];
+const path=[[0,0],...PROJECTS.map((_,i)=>SLOTS[i%SLOTS.length]),PLAT,[-14,-112],CERT,[18,112],[0,0]];
 function stopLabel(i){const w=T[lang].where;
  if(i===0)return w.center;
  if(i<=PROJECTS.length)return PROJECTS[i-1].title[lang];
  if(i===PROJECTS.length+1)return w.plat;
  if(i===PROJECTS.length+2)return w.ach;
- if(i===PROJECTS.length+3)return w.tools;
+ if(i===PROJECTS.length+3)return w.cert;
+ if(i===PROJECTS.length+4)return w.tools;
  return w.end}
 let cx=0,cy=0,tx=0,ty=0,scale=1;
 const where=document.getElementById('where'),fill=document.getElementById('fill');
