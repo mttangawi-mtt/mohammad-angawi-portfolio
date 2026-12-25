@@ -50,15 +50,44 @@ body.dark .streak{background:rgba(143,193,176,.7)}
 #hub p{font-size:clamp(15px,2.2vw,19px);line-height:1.7;color:var(--soft);max-width:540px;margin:0 auto 20px}
 #hub .links{margin-top:22px}
 #hub .links a{display:inline-block;padding:8px 4px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;margin:0 10px;border-bottom:2px solid var(--main)}
-/* Scroll hint at the hub: animated mouse + chevron, fades
-   away for good after the visitor's first scroll. */
-#scrollHint{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:11px;padding:10px 20px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 14px 34px rgba(35,66,60,.16);font-size:14.5px;font-weight:700;color:var(--ink);pointer-events:none;white-space:nowrap;transition:opacity .6s,transform .6s}
-#scrollHint.gone,body.locked #scrollHint{opacity:0;transform:translate(-50%,14px)}
-#scrollHint .mouse{width:22px;height:34px;flex:none;border:2px solid var(--accent);border-radius:12px;position:relative}
-#scrollHint .wheel{position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--accent);animation:wheelDrop 1.8s ease-in-out infinite}
-@keyframes wheelDrop{0%{transform:translateY(0);opacity:1}55%{transform:translateY(12px);opacity:0}56%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:1}}
-#scrollHint .chev{color:var(--accent);font-size:20px;line-height:1;animation:chevBounce 1.8s ease-in-out infinite}
-@keyframes chevBounce{0%,100%{transform:translateY(-2px);opacity:.45}50%{transform:translateY(3px);opacity:1}}
+/* Scroll hint at the hub: a looping miniature demo of the site
+   itself — a finger swipes (mouse wheel on fine pointers) and
+   the little scene pans between three stops, like the real
+   journey. Dismissed by the first scroll or the close button. */
+#scrollHint{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:15px;width:min(348px,92vw);padding:13px 16px;padding-inline-end:38px;border-radius:24px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 18px 42px rgba(35,66,60,.18);color:var(--ink);touch-action:pan-y;transition:opacity .55s,transform .55s,visibility 0s}
+#scrollHint.gone,body.locked #scrollHint{opacity:0;transform:translate(-50%,16px);visibility:hidden;pointer-events:none;transition:opacity .55s,transform .55s,visibility 0s .55s}
+#hintClose{position:absolute;top:8px;inset-inline-end:8px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--off);color:var(--soft);font-size:14px;line-height:1;cursor:pointer}
+#hintClose:hover,#hintClose:focus-visible{color:var(--ink);border-color:var(--accent);outline:none}
+.hint-text{flex:1;min-width:0}
+#scrollHintText{display:block;font-size:15.5px;font-weight:700;line-height:1.55}
+.hint-sub{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.5}
+.hint-dots{display:flex;gap:6px;margin-top:9px}
+.hint-dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.25;animation:hintDot 5.4s linear infinite}
+.hint-dots i:nth-child(2){animation-delay:-3.6s}
+.hint-dots i:nth-child(3){animation-delay:-1.8s}
+@keyframes hintDot{0%,30%{opacity:1;transform:scale(1.35)}38%,100%{opacity:.25;transform:scale(1)}}
+/* miniature phone with the panning scene inside */
+.demo-phone{position:relative;flex:none;width:58px;height:98px;border:2px solid var(--accent);border-radius:15px;background:var(--bg);box-shadow:0 10px 24px rgba(35,66,60,.18)}
+.demo-screen{position:absolute;inset:4px;border-radius:11px;overflow:hidden;background:radial-gradient(90% 70% at 50% 18%,var(--off) 0%,var(--bg) 72%)}
+.demo-track{position:absolute;left:-82px;top:-42px;width:220px;height:180px;background-image:radial-gradient(var(--line) 1.1px,transparent 1.2px);background-size:13px 13px;animation:demoPan 5.4s ease-in-out infinite;will-change:transform}
+@keyframes demoPan{0%,10%{transform:translate(0,0)}30%,50%{transform:translate(-50px,16px)}70%,82%{transform:translate(52px,-22px)}98%,100%{transform:translate(0,0)}}
+.demo-stop{position:absolute;width:40px;height:36px;border-radius:9px;background:var(--glass);border:1px solid var(--line);box-shadow:0 6px 14px rgba(35,66,60,.14);padding:6px}
+.demo-stop.s1{left:90px;top:70px}.demo-stop.s2{left:140px;top:54px}.demo-stop.s3{left:38px;top:92px}
+.demo-stop i{display:block;height:4px;border-radius:2px;background:var(--accent);opacity:.75;margin-bottom:4px}
+.demo-stop i.short{width:58%;opacity:.45}
+.demo-stop .cover-block{height:15px;border-radius:5px;background:linear-gradient(140deg,var(--main),var(--accent));margin-bottom:5px}
+.demo-stop .tiles{display:flex;gap:3px}
+.demo-stop .tiles b{flex:1;height:11px;border-radius:3px;background:var(--main);border:1px solid var(--line)}
+/* finger swiping over the mini screen (touch pointers) */
+.demo-finger{position:absolute;left:50%;top:44%;width:30px;margin-left:-9px;z-index:2;filter:drop-shadow(0 4px 6px rgba(35,66,60,.3));animation:demoSwipe 5.4s ease-in-out infinite;will-change:transform,opacity}
+.demo-finger svg{display:block;width:100%;height:auto}
+.demo-finger path,.demo-finger rect{fill:var(--off);stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round}
+@keyframes demoSwipe{0%{transform:translateY(17px);opacity:0}7%{transform:translateY(17px);opacity:1}27%{transform:translateY(-19px);opacity:1}34%{transform:translateY(-19px);opacity:0}41%{transform:translateY(17px);opacity:0}48%{transform:translateY(17px);opacity:1}67%{transform:translateY(-19px);opacity:1}74%{transform:translateY(-19px);opacity:0}81%{transform:translateY(-19px);opacity:0}86%{transform:translateY(-19px);opacity:1}97%{transform:translateY(17px);opacity:1}100%{transform:translateY(17px);opacity:0}}
+/* mouse with rolling wheel instead of the finger (fine pointers) */
+.demo-mouse{display:none;position:absolute;inset-inline-end:-13px;bottom:-7px;width:21px;height:33px;border:2px solid var(--accent);border-radius:11px;background:var(--off);box-shadow:0 8px 18px rgba(35,66,60,.2);z-index:2}
+.demo-mouse .wheel{position:absolute;left:50%;top:5px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--accent);animation:wheelDrop 1.8s ease-in-out infinite}
+@keyframes wheelDrop{0%{transform:translateY(0);opacity:1}55%{transform:translateY(11px);opacity:0}56%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:1}}
+@media (pointer:fine){.demo-finger{display:none}.demo-mouse{display:block}}
 .cover{width:min(520px,84vw);cursor:pointer;text-align:center;background:none;border:none;font:inherit;color:inherit;padding:0}
 /* Whole stop is one tap target: taps on the image, title or
    "view case study" text all land on the button itself. */
@@ -216,7 +245,7 @@ body.locked #controls{opacity:0;pointer-events:none}
 .btn-visit{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
 .btn-visit{background:var(--ink);color:var(--bg)}
 
-@media (prefers-reduced-motion:reduce){.item,.streak,#scrollHint .wheel,#scrollHint .chev{animation:none}.plat-card,.cert-verify,#scrollHint{transition:none}}
+@media (prefers-reduced-motion:reduce){.item,.streak,.demo-track,.demo-finger,.demo-mouse .wheel,.hint-dots i{animation:none}.demo-finger{opacity:1}.plat-card,.cert-verify,#scrollHint{transition:none}}
 @media(max-width:760px){
   #hub,.panel{padding:36px 22px}.tile{width:84px;height:84px}
   .plat-panel{padding:20px 16px 18px}
@@ -267,7 +296,10 @@ body.locked #controls{opacity:0;pointer-events:none}
   #logo{top:14px;inset-inline-start:14px;font-size:15.5px;padding:7px 13px}
   #year{display:none}
   #controls{top:auto;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #scrollHint{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:9px 17px;font-size:14px}
+  #scrollHint{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:12px;padding:11px 13px;padding-inline-end:36px;border-radius:21px}
+  .demo-phone{width:52px;height:88px}
+  #scrollHintText{font-size:14.5px}
+  .hint-sub{font-size:12px}
   #where{inset-inline-start:14px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:10.5px;letter-spacing:1px}
   #bar{inset-inline-end:16px}
 }
@@ -283,11 +315,24 @@ body.locked #controls{opacity:0;pointer-events:none}
   <button id="themeBtn">النمط الداكن</button>
 </div>
 
-<!-- Animated scroll hint, shown at the start until first scroll -->
-<div id="scrollHint" aria-hidden="true">
-  <span class="mouse"><span class="wheel"></span></span>
-  <span id="scrollHintText">مرّر للتنقل</span>
-  <span class="chev">⌄</span>
+<!-- Animated scroll demo, shown at the start until the first
+     scroll or the close button: finger/mouse + mini scene -->
+<div id="scrollHint">
+  <div class="demo-phone" aria-hidden="true">
+    <div class="demo-screen"><div class="demo-track">
+      <div class="demo-stop s1"><i></i><i class="short"></i><i></i></div>
+      <div class="demo-stop s2"><div class="cover-block"></div><i class="short"></i></div>
+      <div class="demo-stop s3"><i class="short"></i><div class="tiles"><b></b><b></b><b></b></div></div>
+    </div></div>
+    <span class="demo-finger"><svg viewBox="0 0 48 56"><rect x="20" y="2" width="10" height="27" rx="5"/><rect x="31" y="15" width="9" height="13" rx="4.5"/><path d="M13 27c0-4 3-6 7-6h13c6 0 9 3 9 9v9c0 9-6 14-15 14S13 47 13 38Z"/><path d="M14 36c-6-1-9-5-7-9 1.4-3.4 6-3.6 9-.6l4 4"/></svg></span>
+    <span class="demo-mouse"><span class="wheel"></span></span>
+  </div>
+  <div class="hint-text">
+    <span id="scrollHintText">كل ما تمرّر، تنتقل بين الأقسام</span>
+    <span class="hint-sub" id="scrollHintSub">مرّر للأسفل للبدء، وارجع للأعلى للعودة</span>
+    <span class="hint-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+  <button type="button" id="hintClose" aria-label="إغلاق">✕</button>
 </div>
 
 <!-- Heads-up display: name, year, current area, progress -->
@@ -322,7 +367,7 @@ const IMG={
 const T={
 en:{dir:'ltr',logo:'Mohammad Angawi',accentName:'محمد عنقاوي',name:'Mohammad<br>Angawi',
  bio:'HCI student at Umm Al-Qura University, Makkah. I design experiences around people — grounded in user research, tested with real users.',
- chips:['User Research','UX/UI','Prototyping','Usability'],hint:'Scroll to explore',view:'View case study →',
+ chips:['User Research','UX/UI','Prototyping','Usability'],hint:'Scroll to move between sections',hintSub:'Scroll down to begin, back up to return',hintClose:'Close',view:'View case study →',
  achTitle:'Achievements & Experience',
  ach:[['NMKKN UI/UX Bootcamp','2026'],['Kodree UX/UI Curriculum','3 months'],['KAUST Academy','AI Specialization 2026–2027'],['UI Design Camp Supervisor','Volunteering · Computer Club'],['Supervisor, Scientific Committee','Computer Club']],
  toolsTitle:'Tools & Skills',tiles:['Figma','FigJam','Canva','Excel','AI Tools'],
@@ -345,7 +390,7 @@ en:{dir:'ltr',logo:'Mohammad Angawi',accentName:'محمد عنقاوي',name:'Mo
  langBtn:'العربية',dark:'Dark',light:'Light'},
 ar:{dir:'rtl',logo:'محمد عنقاوي',accentName:'Mohammad Angawi',name:'محمد<br>عنقاوي',
  bio:'طالب تفاعل الإنسان مع الحاسب بجامعة أم القرى في مكة. أصمم تجارب حول الإنسان، مبنية على بحث المستخدم ومختبرة مع مستخدمين حقيقيين.',
- chips:['بحث المستخدم','تجربة وواجهة المستخدم','النماذج الأولية','قابلية الاستخدام'],hint:'مرّر للتنقل',view:'عرض دراسة الحالة ←',
+ chips:['بحث المستخدم','تجربة وواجهة المستخدم','النماذج الأولية','قابلية الاستخدام'],hint:'كل ما تمرّر، تنتقل بين الأقسام',hintSub:'مرّر للأسفل للبدء، وارجع للأعلى للعودة',hintClose:'إغلاق',view:'عرض دراسة الحالة ←',
  achTitle:'الإنجازات والخبرة',
  ach:[['معسكر UI/UX من نمكّن','2026'],['منهج UX/UI في كودري','٣ أشهر'],['أكاديمية كاوست','تخصص الذكاء الاصطناعي 2026–2027'],['مشرف معسكر تصميم الواجهات','عمل تطوعي مع نادي الحاسبات'],['مشرف في اللجنة العلمية','نادي الحاسبات']],
  toolsTitle:'الأدوات والمهارات',tiles:['Figma','FigJam','Canva','Excel','أدوات الذكاء الاصطناعي'],
@@ -529,6 +574,8 @@ function render(){
  document.getElementById('langBtn').textContent=t.langBtn;
  document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?t.light:t.dark;
  document.getElementById('scrollHintText').textContent=t.hint;
+ document.getElementById('scrollHintSub').textContent=t.hintSub;
+ document.getElementById('hintClose').setAttribute('aria-label',t.hintClose);
  /* scenery: light bands, streaks, waves, outline words */
  [[-30,-35,-18,90,26],[45,30,-24,80,20],[-60,45,-14,70,18],[20,-70,-20,75,16],[117,141,-16,80,20],[-95,-60,-20,70,18]].forEach(a=>el('',a[0],a[1],a[2],'item band',`width:${a[3]}vw;height:${a[4]}vh`));
  for(let i=0;i<80;i++){const x=Math.random()*320-160,y=Math.random()*320-160;
@@ -665,10 +712,12 @@ document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';store
 document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');
  store.set('pf-theme',document.body.classList.contains('dark')?'dark':'light');render()};
 if(store.get('pf-theme')==='dark')document.body.classList.add('dark');
-/* Scroll hint: visible at the hub, gone after the first scroll */
+/* Scroll demo: visible at the hub, gone after the first scroll
+   or when its close button is tapped; never comes back. */
 const scrollHint=document.getElementById('scrollHint');
-function hideHint(){if(scrollY>40)scrollHint.classList.add('gone')}
+function hideHint(){if(scrollY>12)scrollHint.classList.add('gone')}
 addEventListener('scroll',hideHint,{passive:true});
+document.getElementById('hintClose').onclick=()=>scrollHint.classList.add('gone');
 render(); hideHint(); loop();
 </script>
 </body>
