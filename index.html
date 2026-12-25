@@ -295,7 +295,7 @@ en:{dir:'ltr',logo:'Mohammad Angawi',accentName:'محمد عنقاوي',name:'Mo
  bio:'HCI student at Umm Al-Qura University, Makkah. I design experiences around people — grounded in user research, tested with real users.',
  chips:['User Research','UX/UI','Prototyping','Usability'],hint:'Scroll to drift ↓',view:'View case study →',
  achTitle:'Achievements & Experience',
- ach:[['NMKKN UI/UX Bootcamp','2026'],['Kodree UX/UI Curriculum','3 months'],['KAUST Academy','AI Specialization 2026–2027'],['UI Design Camp Supervisor','Volunteering'],['Jeddah Design Community','Interaction Design Foundation']],
+ ach:[['NMKKN UI/UX Bootcamp','2026'],['Kodree UX/UI Curriculum','3 months'],['KAUST Academy','AI Specialization 2026–2027'],['UI Design Camp Supervisor','Volunteering · Computer Club'],['Supervisor, Scientific Committee','Computer Club'],['Interaction Design Foundation Community, Jeddah','I attend their meetups']],
  toolsTitle:'Tools & Skills',tiles:['Figma','FigJam','Canva','Excel','AI Tools'],
  skills:'User Research · Interviews · Competitor Analysis · UX Analysis<br>Information Architecture · User Flows · Feature Prioritization<br>Wireframing &amp; Prototyping · Usability Testing · Heuristic Evaluation<br>UI Design Principles Mastery',
  floatChips:['User Research','Interviews','Usability','Prototyping','Figma','HCI'],
@@ -317,7 +317,7 @@ ar:{dir:'rtl',logo:'محمد عنقاوي',accentName:'Mohammad Angawi',name:'م
  bio:'طالب تفاعل الإنسان مع الحاسب بجامعة أم القرى في مكة. أصمم تجارب حول الإنسان، مبنية على بحث المستخدم ومختبرة مع مستخدمين حقيقيين.',
  chips:['بحث المستخدم','تجربة وواجهة المستخدم','النماذج الأولية','قابلية الاستخدام'],hint:'مرّر لتتنقل ↓',view:'عرض دراسة الحالة ←',
  achTitle:'الإنجازات والخبرة',
- ach:[['معسكر UI/UX من نمكّن','2026'],['منهج UX/UI في كودري','٣ أشهر'],['أكاديمية كاوست','تخصص الذكاء الاصطناعي 2026–2027'],['مشرف معسكر تصميم الواجهات','عمل تطوعي'],['مجتمع التصميم في جدة','مؤسسة تصميم التفاعل']],
+ ach:[['معسكر UI/UX من نمكّن','2026'],['منهج UX/UI في كودري','٣ أشهر'],['أكاديمية كاوست','تخصص الذكاء الاصطناعي 2026–2027'],['مشرف معسكر تصميم الواجهات','عمل تطوعي مع نادي الحاسبات'],['مشرف في اللجنة العلمية','نادي الحاسبات'],['مجتمع مؤسسة تصميم التفاعل في جدة','أحضر لقاءاتهم']],
  toolsTitle:'الأدوات والمهارات',tiles:['Figma','FigJam','Canva','Excel','أدوات الذكاء الاصطناعي'],
  skills:'بحث المستخدم · المقابلات · تحليل المنافسين · تحليل تجربة المستخدم<br>معمارية المعلومات · تدفقات المستخدم · أولويات الميزات<br>الهياكل والنماذج الأولية · اختبار قابلية الاستخدام · التقييم الإرشادي<br>إتقان مبادئ تصميم واجهة المستخدم',
  floatChips:['بحث المستخدم','المقابلات','قابلية الاستخدام','النماذج الأولية','Figma','HCI'],
@@ -503,7 +503,7 @@ function render(){
    <div class="plat-grid">${cards}</div></div>`,PLAT[0],PLAT[1],0,'item still');
  platEl.querySelectorAll('[data-plat]').forEach(b=>b.onclick=()=>openPlatform(b.dataset.plat));
  /* achievements + tools */
- el('',-11,-108,-2,'item frame-deco','width:min(660px,92vw);height:430px');
+ el('',-11,-108,-2,'item frame-deco','width:min(660px,92vw);height:500px');
  el(`<div class="panel glass"><h2>${t.achTitle}</h2><div class="ach">${t.ach.map(a=>`<div>${a[0]}<small>${a[1]}</small></div>`).join('')}</div></div>`,-14,-112,-1);
  /* certificates & training: up-right, beside achievements */
  el('',CERT[0]+2,CERT[1]+3,1,'item frame-deco','width:min(1120px,96vw);height:min(820px,94vh)');
