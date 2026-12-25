@@ -14,7 +14,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Mohammad Angawi — HCI &amp; UX/UI</title>
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -336,14 +336,17 @@ body.locked #controls{opacity:0;pointer-events:none}
 }
 </style>
 </head>
-<body>
+<!-- Dark is the opening theme (owner's choice); the toggle
+     switches to light for the session, and every fresh open
+     starts dark again. -->
+<body class="dark">
 <!-- Fixed camera window; #world inside it is the big canvas -->
 <div id="viewport"><div id="world"></div></div>
 
 <!-- Language + theme switches (four versions: EN/AR x light/dark) -->
 <div id="controls">
   <button id="langBtn">English</button>
-  <button id="themeBtn">النمط الداكن</button>
+  <button id="themeBtn">النمط الفاتح</button>
 </div>
 
 <!-- Animated scroll demo, shown at the start until the first
@@ -741,9 +744,10 @@ function openPlatform(id){
 document.getElementById('close').onclick=closeOverlay;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeOverlay()});
 document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';store.set('pf-lang',lang);closeOverlay();render()};
-document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');
- store.set('pf-theme',document.body.classList.contains('dark')?'dark':'light');render()};
-if(store.get('pf-theme')==='dark')document.body.classList.add('dark');
+/* Always open dark (body starts with .dark in the markup, so
+   there is no light flash); the toggle only changes this
+   session and is deliberately not persisted. */
+document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');render()};
 /* Scroll demo: visible at the hub, gone after the first scroll
    or when its close button is tapped; never comes back. */
 const scrollHint=document.getElementById('scrollHint');
