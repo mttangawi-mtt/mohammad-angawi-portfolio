@@ -53,8 +53,14 @@ body.dark .streak{background:rgba(143,193,176,.7)}
 /* Scroll hint at the hub: a looping miniature demo of the site
    itself — a finger swipes (mouse wheel on fine pointers) and
    the little scene pans between three stops, like the real
-   journey. Dismissed by the first scroll or the close button. */
-#scrollHint{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:15px;width:min(348px,92vw);padding:13px 16px;padding-inline-end:38px;border-radius:24px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 18px 42px rgba(35,66,60,.18);color:var(--ink);touch-action:pan-y;transition:opacity .55s,transform .55s,visibility 0s}
+   journey. Dismissed by the first scroll or the close button.
+   The card inverts the theme so it stands out and catches the
+   eye: dark card with light text on the light theme, light
+   card with dark text on the dark theme. Scoping the palette
+   variables to the card inverts its text, mini phone, dots
+   and close button along with it. */
+#scrollHint{--main:#2E4F47;--bg:#0E1D19;--accent:#8FC1B0;--ink:#E6F0EA;--off:#16281F;--glass:rgba(22,40,31,.72);--line:rgba(143,193,176,.45);--soft:rgba(230,240,234,.84);position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:15px;width:min(348px,92vw);padding:13px 16px;padding-inline-end:38px;border-radius:24px;background:#17332C;border:1px solid var(--line);box-shadow:0 22px 50px rgba(14,29,25,.38);color:var(--ink);touch-action:pan-y;transition:opacity .55s,transform .55s,visibility 0s,background-color .5s,color .5s,border-color .5s}
+body.dark #scrollHint{--main:#BFD8CC;--bg:#E6F0EA;--accent:#5E8C7D;--ink:#23423C;--off:#FBFCFA;--glass:rgba(251,252,250,.72);--line:rgba(94,140,125,.5);--soft:rgba(35,66,60,.84);background:#F2F8F4;box-shadow:0 22px 50px rgba(0,0,0,.5)}
 #scrollHint.gone,body.locked #scrollHint{opacity:0;transform:translate(-50%,16px);visibility:hidden;pointer-events:none;transition:opacity .55s,transform .55s,visibility 0s .55s}
 #hintClose{position:absolute;top:8px;inset-inline-end:8px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--off);color:var(--soft);font-size:14px;line-height:1;cursor:pointer}
 #hintClose:hover,#hintClose:focus-visible{color:var(--ink);border-color:var(--accent);outline:none}
@@ -78,14 +84,22 @@ body.dark .streak{background:rgba(143,193,176,.7)}
 .demo-stop .cover-block{height:15px;border-radius:5px;background:linear-gradient(140deg,var(--main),var(--accent));margin-bottom:5px}
 .demo-stop .tiles{display:flex;gap:3px}
 .demo-stop .tiles b{flex:1;height:11px;border-radius:3px;background:var(--main);border:1px solid var(--line)}
-/* finger swiping over the mini screen (touch pointers) */
-.demo-finger{position:absolute;left:50%;top:44%;width:30px;margin-left:-9px;z-index:2;filter:drop-shadow(0 4px 6px rgba(35,66,60,.3));animation:demoSwipe 5.4s ease-in-out infinite;will-change:transform,opacity}
+/* single index finger swiping over the mini screen (touch
+   pointers): angled finger with nail and knuckle creases,
+   palm and thumb at its base, touch ring at the fingertip.
+   Fill/stroke use the card's inverted ink/bg, so the hand
+   stays high-contrast in both themes. */
+.demo-finger{position:absolute;left:50%;top:38%;width:38px;margin-left:-14px;z-index:2;filter:drop-shadow(0 4px 6px rgba(35,66,60,.3));animation:demoSwipe 5.4s ease-in-out infinite;will-change:transform,opacity}
 .demo-finger svg{display:block;width:100%;height:auto}
-.demo-finger path,.demo-finger rect{fill:var(--off);stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round}
+.demo-finger .f-fill{fill:var(--ink);stroke:var(--bg);stroke-width:2.4;stroke-linejoin:round}
+.demo-finger .f-nail{fill:var(--bg);opacity:.38}
+.demo-finger .f-crease{fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;opacity:.45}
+.demo-finger .f-ring{fill:none;stroke:var(--accent);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ringPulse 1.8s ease-out infinite}
+@keyframes ringPulse{0%{transform:scale(.7);opacity:.95}70%{transform:scale(1.12);opacity:.25}100%{transform:scale(1.12);opacity:0}}
 @keyframes demoSwipe{0%{transform:translateY(17px);opacity:0}7%{transform:translateY(17px);opacity:1}27%{transform:translateY(-19px);opacity:1}34%{transform:translateY(-19px);opacity:0}41%{transform:translateY(17px);opacity:0}48%{transform:translateY(17px);opacity:1}67%{transform:translateY(-19px);opacity:1}74%{transform:translateY(-19px);opacity:0}81%{transform:translateY(-19px);opacity:0}86%{transform:translateY(-19px);opacity:1}97%{transform:translateY(17px);opacity:1}100%{transform:translateY(17px);opacity:0}}
 /* mouse with rolling wheel instead of the finger (fine pointers) */
-.demo-mouse{display:none;position:absolute;inset-inline-end:-13px;bottom:-7px;width:21px;height:33px;border:2px solid var(--accent);border-radius:11px;background:var(--off);box-shadow:0 8px 18px rgba(35,66,60,.2);z-index:2}
-.demo-mouse .wheel{position:absolute;left:50%;top:5px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--accent);animation:wheelDrop 1.8s ease-in-out infinite}
+.demo-mouse{display:none;position:absolute;inset-inline-end:-13px;bottom:-7px;width:21px;height:33px;border:2px solid var(--bg);border-radius:11px;background:var(--ink);box-shadow:0 8px 18px rgba(35,66,60,.3);z-index:2}
+.demo-mouse .wheel{position:absolute;left:50%;top:5px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--bg);animation:wheelDrop 1.8s ease-in-out infinite}
 @keyframes wheelDrop{0%{transform:translateY(0);opacity:1}55%{transform:translateY(11px);opacity:0}56%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:1}}
 @media (pointer:fine){.demo-finger{display:none}.demo-mouse{display:block}}
 .cover{width:min(520px,84vw);cursor:pointer;text-align:center;background:none;border:none;font:inherit;color:inherit;padding:0}
@@ -245,7 +259,7 @@ body.locked #controls{opacity:0;pointer-events:none}
 .btn-visit{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
 .btn-visit{background:var(--ink);color:var(--bg)}
 
-@media (prefers-reduced-motion:reduce){.item,.streak,.demo-track,.demo-finger,.demo-mouse .wheel,.hint-dots i{animation:none}.demo-finger{opacity:1}.plat-card,.cert-verify,#scrollHint{transition:none}}
+@media (prefers-reduced-motion:reduce){.item,.streak,.demo-track,.demo-finger,.demo-finger .f-ring,.demo-mouse .wheel,.hint-dots i{animation:none}.demo-finger{opacity:1}.plat-card,.cert-verify,#scrollHint{transition:none}}
 @media(max-width:760px){
   #hub,.panel{padding:36px 22px}.tile{width:84px;height:84px}
   .plat-panel{padding:20px 16px 18px}
@@ -324,7 +338,7 @@ body.locked #controls{opacity:0;pointer-events:none}
       <div class="demo-stop s2"><div class="cover-block"></div><i class="short"></i></div>
       <div class="demo-stop s3"><i class="short"></i><div class="tiles"><b></b><b></b><b></b></div></div>
     </div></div>
-    <span class="demo-finger"><svg viewBox="0 0 48 56"><rect x="20" y="2" width="10" height="27" rx="5"/><rect x="31" y="15" width="9" height="13" rx="4.5"/><path d="M13 27c0-4 3-6 7-6h13c6 0 9 3 9 9v9c0 9-6 14-15 14S13 47 13 38Z"/><path d="M14 36c-6-1-9-5-7-9 1.4-3.4 6-3.6 9-.6l4 4"/></svg></span>
+    <span class="demo-finger"><svg viewBox="0 0 56 72" aria-hidden="true"><g transform="rotate(-28 20.5 18)"><rect class="f-fill" x="12.5" y="10" width="16" height="44" rx="8"/><ellipse class="f-nail" cx="20.5" cy="19.5" rx="4.2" ry="5.5"/><path class="f-crease" d="M16 32h9"/><path class="f-crease" d="M16 42h9"/></g><ellipse class="f-fill" cx="25" cy="58" rx="6" ry="9" transform="rotate(24 25 58)"/><ellipse class="f-fill" cx="38" cy="56" rx="15" ry="12.5"/><path class="f-crease" d="M29 53q5 3 10 2"/><path class="f-crease" d="M30 61q5 3 9 2"/><circle class="f-ring" cx="20.5" cy="18" r="11.5"/></svg></span>
     <span class="demo-mouse"><span class="wheel"></span></span>
   </div>
   <div class="hint-text">
