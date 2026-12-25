@@ -50,8 +50,19 @@ body.dark .streak{background:rgba(143,193,176,.7)}
 #hub p{font-size:clamp(15px,2.2vw,19px);line-height:1.7;color:var(--soft);max-width:540px;margin:0 auto 20px}
 #hub .links{margin-top:22px}
 #hub .links a{display:inline-block;padding:8px 4px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;margin:0 10px;border-bottom:2px solid var(--main)}
-.hint{margin-top:26px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--soft);opacity:.7}
+/* Scroll hint at the hub: animated mouse + chevron, fades
+   away for good after the visitor's first scroll. */
+#scrollHint{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:11px;padding:10px 20px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 14px 34px rgba(35,66,60,.16);font-size:14.5px;font-weight:700;color:var(--ink);pointer-events:none;white-space:nowrap;transition:opacity .6s,transform .6s}
+#scrollHint.gone,body.locked #scrollHint{opacity:0;transform:translate(-50%,14px)}
+#scrollHint .mouse{width:22px;height:34px;flex:none;border:2px solid var(--accent);border-radius:12px;position:relative}
+#scrollHint .wheel{position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--accent);animation:wheelDrop 1.8s ease-in-out infinite}
+@keyframes wheelDrop{0%{transform:translateY(0);opacity:1}55%{transform:translateY(12px);opacity:0}56%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:1}}
+#scrollHint .chev{color:var(--accent);font-size:20px;line-height:1;animation:chevBounce 1.8s ease-in-out infinite}
+@keyframes chevBounce{0%,100%{transform:translateY(-2px);opacity:.45}50%{transform:translateY(3px);opacity:1}}
 .cover{width:min(520px,84vw);cursor:pointer;text-align:center;background:none;border:none;font:inherit;color:inherit;padding:0}
+/* Whole stop is one tap target: taps on the image, title or
+   "view case study" text all land on the button itself. */
+.cover *,.plat-card *{pointer-events:none}
 .cover .frame{border-radius:28px;overflow:hidden;box-shadow:0 40px 90px rgba(35,66,60,.28);border:6px solid var(--off)}
 .cover img{width:100%;display:block}
 .cover h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(34px,5.5vw,54px);margin-top:22px}
@@ -205,7 +216,7 @@ body.locked #controls{opacity:0;pointer-events:none}
 .btn-visit{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
 .btn-visit{background:var(--ink);color:var(--bg)}
 
-@media (prefers-reduced-motion:reduce){.item,.streak{animation:none}.plat-card,.cert-verify{transition:none}}
+@media (prefers-reduced-motion:reduce){.item,.streak,#scrollHint .wheel,#scrollHint .chev{animation:none}.plat-card,.cert-verify,#scrollHint{transition:none}}
 @media(max-width:760px){
   #hub,.panel{padding:36px 22px}.tile{width:84px;height:84px}
   .plat-panel{padding:20px 16px 18px}
@@ -256,6 +267,7 @@ body.locked #controls{opacity:0;pointer-events:none}
   #logo{top:14px;inset-inline-start:14px;font-size:15.5px;padding:7px 13px}
   #year{display:none}
   #controls{top:auto;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #scrollHint{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:9px 17px;font-size:14px}
   #where{inset-inline-start:14px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:10.5px;letter-spacing:1px}
   #bar{inset-inline-end:16px}
 }
@@ -269,6 +281,13 @@ body.locked #controls{opacity:0;pointer-events:none}
 <div id="controls">
   <button id="langBtn">English</button>
   <button id="themeBtn">النمط الداكن</button>
+</div>
+
+<!-- Animated scroll hint, shown at the start until first scroll -->
+<div id="scrollHint" aria-hidden="true">
+  <span class="mouse"><span class="wheel"></span></span>
+  <span id="scrollHintText">مرّر للتنقل</span>
+  <span class="chev">⌄</span>
 </div>
 
 <!-- Heads-up display: name, year, current area, progress -->
@@ -303,7 +322,7 @@ const IMG={
 const T={
 en:{dir:'ltr',logo:'Mohammad Angawi',accentName:'محمد عنقاوي',name:'Mohammad<br>Angawi',
  bio:'HCI student at Umm Al-Qura University, Makkah. I design experiences around people — grounded in user research, tested with real users.',
- chips:['User Research','UX/UI','Prototyping','Usability'],hint:'Scroll to drift ↓',view:'View case study →',
+ chips:['User Research','UX/UI','Prototyping','Usability'],hint:'Scroll to explore',view:'View case study →',
  achTitle:'Achievements & Experience',
  ach:[['NMKKN UI/UX Bootcamp','2026'],['Kodree UX/UI Curriculum','3 months'],['KAUST Academy','AI Specialization 2026–2027'],['UI Design Camp Supervisor','Volunteering · Computer Club'],['Supervisor, Scientific Committee','Computer Club']],
  toolsTitle:'Tools & Skills',tiles:['Figma','FigJam','Canva','Excel','AI Tools'],
@@ -317,16 +336,16 @@ en:{dir:'ltr',logo:'Mohammad Angawi',accentName:'محمد عنقاوي',name:'Mo
  certTitle:'Certificates & Training',
  certIntro:'Certificates — with verification links where available — plus the programs and training behind the work.',
  certLabel:'Certificates',trainingLabel:'Attendance & Training',communityLabel:'Community',enlarge:'Tap image to enlarge',
- certMore:'Tap to see more ↓',certLess:'Tap to collapse ↑',certBack:'← Back to certificates',
+ certMore:'Tap to see more ↓',certLess:'Close',certBack:'← Back to certificates',
  verify:'Verify certificate ↗',
  communityName:'مجتمع تفاعل',communityAlt:'Tafa3ol Community',
- communityText:'Member of the Tafa3ol UX/HCI community. Attended the first «تجربة عمل» (Work Experience) meeting.',
+ communityText:'Member of Tafa3ol Community',
  communityBadge:'Certificate of appreciation · 16 December 2026',
  where:{center:'Center',plat:'Down-right — Educational Platforms',ach:'Up — Achievements',cert:'Up-right — Certificates & Training',tools:'Down — Tools',end:"Center — Let's connect"},
  langBtn:'العربية',dark:'Dark',light:'Light'},
 ar:{dir:'rtl',logo:'محمد عنقاوي',accentName:'Mohammad Angawi',name:'محمد<br>عنقاوي',
  bio:'طالب تفاعل الإنسان مع الحاسب بجامعة أم القرى في مكة. أصمم تجارب حول الإنسان، مبنية على بحث المستخدم ومختبرة مع مستخدمين حقيقيين.',
- chips:['بحث المستخدم','تجربة وواجهة المستخدم','النماذج الأولية','قابلية الاستخدام'],hint:'مرّر لتتنقل ↓',view:'عرض دراسة الحالة ←',
+ chips:['بحث المستخدم','تجربة وواجهة المستخدم','النماذج الأولية','قابلية الاستخدام'],hint:'مرّر للتنقل',view:'عرض دراسة الحالة ←',
  achTitle:'الإنجازات والخبرة',
  ach:[['معسكر UI/UX من نمكّن','2026'],['منهج UX/UI في كودري','٣ أشهر'],['أكاديمية كاوست','تخصص الذكاء الاصطناعي 2026–2027'],['مشرف معسكر تصميم الواجهات','عمل تطوعي مع نادي الحاسبات'],['مشرف في اللجنة العلمية','نادي الحاسبات']],
  toolsTitle:'الأدوات والمهارات',tiles:['Figma','FigJam','Canva','Excel','أدوات الذكاء الاصطناعي'],
@@ -340,10 +359,10 @@ ar:{dir:'rtl',logo:'محمد عنقاوي',accentName:'Mohammad Angawi',name:'م
  certTitle:'الشهادات والتدريب',
  certIntro:'شهادات، بروابط تحقق حيثما توفرت، والبرامج والتدريب الذي يقف خلف العمل.',
  certLabel:'الشهادات',trainingLabel:'حضور وتدريب',communityLabel:'المجتمع',enlarge:'اضغط الصورة للتكبير',
- certMore:'اضغط لرؤية المزيد ↓',certLess:'اضغط للتصغير ↑',certBack:'العودة إلى الشهادات →',
+ certMore:'اضغط لرؤية المزيد ↓',certLess:'إغلاق',certBack:'العودة إلى الشهادات →',
  verify:'التحقق من الشهادة ↗',
  communityName:'مجتمع تفاعل',communityAlt:'Tafa3ol Community',
- communityText:'عضو في مجتمع تفاعل لتجربة وواجهة المستخدم. حضرت اللقاء الأول من سلسلة «تجربة عمل».',
+ communityText:'عضو في مجتمع تفاعل',
  communityBadge:'شهادة شكر وتقدير · ١٦ ديسمبر 2026',
  where:{center:'المركز',plat:'يمين تحت — منصات تعليمية',ach:'فوق — الإنجازات',cert:'يمين فوق — الشهادات والتدريب',tools:'تحت — الأدوات',end:'المركز — لنتواصل'},
  langBtn:'English',dark:'النمط الداكن',light:'النمط الفاتح'}};
@@ -509,6 +528,7 @@ function render(){
  document.getElementById('logo').textContent=t.logo;
  document.getElementById('langBtn').textContent=t.langBtn;
  document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?t.light:t.dark;
+ document.getElementById('scrollHintText').textContent=t.hint;
  /* scenery: light bands, streaks, waves, outline words */
  [[-30,-35,-18,90,26],[45,30,-24,80,20],[-60,45,-14,70,18],[20,-70,-20,75,16],[117,141,-16,80,20],[-95,-60,-20,70,18]].forEach(a=>el('',a[0],a[1],a[2],'item band',`width:${a[3]}vw;height:${a[4]}vh`));
  for(let i=0;i<80;i++){const x=Math.random()*320-160,y=Math.random()*320-160;
@@ -525,11 +545,11 @@ function render(){
  el(`<div id="hub" class="glass"><div class="accent-name">${t.accentName}</div><h1>${t.name}</h1><p>${t.bio}</p>
   <div>${t.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
   <div class="links"><a href="https://www.linkedin.com/in/mohammadangawi" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/mohammadangawi" target="_blank" rel="noopener">Behance</a><a href="https://x.com/mttangawi" target="_blank" rel="noopener">X</a></div>
-  <div class="hint">${t.hint}</div></div>`,0,0,0);
+  </div>`,0,0,0);
  /* featured case studies */
  PROJECTS.forEach((pr,i)=>{const slot=SLOTS[i%SLOTS.length];
   const c=el(`<button type="button" class="cover"><span class="frame" style="display:block"><img src="${pr.cover}" alt="${pr.title.en}"></span><h2>${pr.title[lang]} <span class="alt">${pr.alt[lang]}</span></h2><span class="view">${t.view}</span></button>`,slot[0],slot[1],i%2?2:-2);
-  c.querySelector('.cover').onclick=()=>openCase(pr.id)});
+  c.style.cursor='pointer'; c.onclick=()=>openCase(pr.id)});
  /* educational platforms: one place, three interactive cards */
  el('',PLAT[0]+2,PLAT[1]+3,-1,'item frame-deco','width:min(1100px,96vw);height:min(560px,88vh)');
  const cards=PLATFORMS.map(p=>`<button type="button" class="plat-card" data-plat="${p.id}">
@@ -645,7 +665,11 @@ document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';store
 document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');
  store.set('pf-theme',document.body.classList.contains('dark')?'dark':'light');render()};
 if(store.get('pf-theme')==='dark')document.body.classList.add('dark');
-render(); loop();
+/* Scroll hint: visible at the hub, gone after the first scroll */
+const scrollHint=document.getElementById('scrollHint');
+function hideHint(){if(scrollY>40)scrollHint.classList.add('gone')}
+addEventListener('scroll',hideHint,{passive:true});
+render(); hideHint(); loop();
 </script>
 </body>
 </html>
