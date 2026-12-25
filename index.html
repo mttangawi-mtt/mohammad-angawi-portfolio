@@ -68,35 +68,52 @@ body.dark #scrollHint{--main:#BFD8CC;--bg:#E6F0EA;--accent:#5E8C7D;--ink:#23423C
 #scrollHintText{display:block;font-size:15.5px;font-weight:700;line-height:1.55}
 .hint-sub{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--soft);line-height:1.5}
 .hint-dots{display:flex;gap:6px;margin-top:9px}
-.hint-dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.25;animation:hintDot 5.4s linear infinite}
-.hint-dots i:nth-child(2){animation-delay:-3.6s}
-.hint-dots i:nth-child(3){animation-delay:-1.8s}
-@keyframes hintDot{0%,30%{opacity:1;transform:scale(1.35)}38%,100%{opacity:.25;transform:scale(1)}}
+.hint-dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.25}
+.hint-dots i:nth-child(1){animation:hintDot1 12s linear infinite}
+.hint-dots i:nth-child(2){animation:hintDot2 12s linear infinite}
+.hint-dots i:nth-child(3){animation:hintDot3 12s linear infinite}
+@keyframes hintDot1{0%,10%{opacity:1;transform:scale(1.35)}18%,84%{opacity:.25;transform:scale(1)}92%,100%{opacity:1;transform:scale(1.35)}}
+@keyframes hintDot2{0%,16%{opacity:.25;transform:scale(1)}24%,33%{opacity:1;transform:scale(1.35)}41%,61%{opacity:.25;transform:scale(1)}69%,77%{opacity:1;transform:scale(1.35)}85%,100%{opacity:.25;transform:scale(1)}}
+@keyframes hintDot3{0%,39%{opacity:.25;transform:scale(1)}47%,56%{opacity:1;transform:scale(1.35)}64%,100%{opacity:.25;transform:scale(1)}}
 /* miniature phone with the panning scene inside */
 .demo-phone{position:relative;flex:none;width:58px;height:98px;border:2px solid var(--accent);border-radius:15px;background:var(--bg);box-shadow:0 10px 24px rgba(35,66,60,.18)}
 .demo-screen{position:absolute;inset:4px;border-radius:11px;overflow:hidden;background:radial-gradient(90% 70% at 50% 18%,var(--off) 0%,var(--bg) 72%)}
-.demo-track{position:absolute;left:-82px;top:-42px;width:220px;height:180px;background-image:radial-gradient(var(--line) 1.1px,transparent 1.2px);background-size:13px 13px;animation:demoPan 5.4s ease-in-out infinite;will-change:transform}
-@keyframes demoPan{0%,10%{transform:translate(0,0)}30%,50%{transform:translate(-50px,16px)}70%,82%{transform:translate(52px,-22px)}98%,100%{transform:translate(0,0)}}
-.demo-stop{position:absolute;width:40px;height:36px;border-radius:9px;background:var(--glass);border:1px solid var(--line);box-shadow:0 6px 14px rgba(35,66,60,.14);padding:6px}
-.demo-stop.s1{left:90px;top:70px}.demo-stop.s2{left:140px;top:54px}.demo-stop.s3{left:38px;top:92px}
-.demo-stop i{display:block;height:4px;border-radius:2px;background:var(--accent);opacity:.75;margin-bottom:4px}
+/* One clear cause-and-effect loop (12s): pause, swipe up
+   to the second stop, pause, swipe up to the third, pause,
+   then swipe down twice back to the first. Each pan lags
+   its swipe slightly, so the hand clearly causes the move. */
+.demo-track{position:absolute;left:-82px;top:-42px;width:220px;height:240px;background-image:radial-gradient(var(--line) 1.1px,transparent 1.2px);background-size:13px 13px;animation:demoPan 12s ease-in-out infinite;will-change:transform}
+@keyframes demoPan{0%,13%{transform:translate(0,0)}23%,36%{transform:translate(-34px,-28px)}46%,59%{transform:translate(34px,-56px)}69%,82%{transform:translate(-34px,-28px)}92%,100%{transform:translate(0,0)}}
+/* Three visibly different stops — home, project, tools —
+   each with its own layout, colour and label, placed
+   diagonally in the mini world (centre, right-down,
+   left-down) like the real site's sections, so the camera
+   pans diagonally between them. */
+.demo-stop{position:absolute;width:42px;height:42px;border-radius:9px;border:1px solid var(--line);box-shadow:0 6px 14px rgba(35,66,60,.14);padding:4px 5px;text-align:center}
+.demo-stop.s1{left:89px;top:67px;background:var(--off)}
+.demo-stop.s2{left:123px;top:95px;background:var(--accent)}
+.demo-stop.s3{left:55px;top:123px;background:var(--main)}
+.stop-label{display:block;font-size:8.5px;font-weight:700;line-height:1.3;color:var(--ink);margin-bottom:3px;white-space:nowrap}
+.s2 .stop-label{color:var(--bg)}
+.demo-stop i{display:block;height:4px;border-radius:2px;background:var(--accent);opacity:.75;margin:0 auto 4px}
+.demo-stop i.name-bar{width:72%;height:6px;opacity:1}
 .demo-stop i.short{width:58%;opacity:.45}
-.demo-stop .cover-block{height:15px;border-radius:5px;background:linear-gradient(140deg,var(--main),var(--accent));margin-bottom:5px}
+.s2 i{background:var(--bg)}
+.demo-stop .chips-row{display:flex;gap:3px;justify-content:center}
+.demo-stop .chips-row b{width:13px;height:7px;border-radius:4px;background:var(--main);border:1px solid var(--line)}
+.demo-stop .cover-block{height:14px;border-radius:5px;background:linear-gradient(140deg,var(--off),var(--main));margin-bottom:4px}
 .demo-stop .tiles{display:flex;gap:3px}
-.demo-stop .tiles b{flex:1;height:11px;border-radius:3px;background:var(--main);border:1px solid var(--line)}
-/* single index finger swiping over the mini screen (touch
-   pointers): angled finger with nail and knuckle creases,
-   palm and thumb at its base, touch ring at the fingertip.
-   Fill/stroke use the card's inverted ink/bg, so the hand
-   stays high-contrast in both themes. */
-.demo-finger{position:absolute;left:50%;top:38%;width:38px;margin-left:-14px;z-index:2;filter:drop-shadow(0 4px 6px rgba(35,66,60,.3));animation:demoSwipe 5.4s ease-in-out infinite;will-change:transform,opacity}
-.demo-finger svg{display:block;width:100%;height:auto}
-.demo-finger .f-fill{fill:var(--ink);stroke:var(--bg);stroke-width:2.4;stroke-linejoin:round}
-.demo-finger .f-nail{fill:var(--bg);opacity:.38}
-.demo-finger .f-crease{fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;opacity:.45}
-.demo-finger .f-ring{fill:none;stroke:var(--accent);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ringPulse 1.8s ease-out infinite}
-@keyframes ringPulse{0%{transform:scale(.7);opacity:.95}70%{transform:scale(1.12);opacity:.25}100%{transform:scale(1.12);opacity:0}}
-@keyframes demoSwipe{0%{transform:translateY(17px);opacity:0}7%{transform:translateY(17px);opacity:1}27%{transform:translateY(-19px);opacity:1}34%{transform:translateY(-19px);opacity:0}41%{transform:translateY(17px);opacity:0}48%{transform:translateY(17px);opacity:1}67%{transform:translateY(-19px);opacity:1}74%{transform:translateY(-19px);opacity:0}81%{transform:translateY(-19px);opacity:0}86%{transform:translateY(-19px);opacity:1}97%{transform:translateY(17px);opacity:1}100%{transform:translateY(17px);opacity:0}}
+.demo-stop .tiles b{flex:1;height:13px;border-radius:3px;background:var(--off);border:1px solid var(--line)}
+/* outline hand swiping over the mini screen (touch
+   pointers): thin line hand, index finger extended up,
+   folded fingers as bumps, thumb out to the side.
+   Stroke/fill use the card's inverted ink/bg, so it stays
+   high-contrast in both themes. */
+.demo-finger{position:absolute;left:50%;top:38%;width:46px;margin-left:-20px;z-index:2;filter:drop-shadow(0 4px 6px rgba(35,66,60,.3));animation:demoSwipe 12s ease-in-out infinite;will-change:transform,opacity}
+.demo-finger svg{display:block;width:100%;height:auto;overflow:visible}
+.demo-finger .f-hand{fill:var(--bg);stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.demo-finger .f-line{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes demoSwipe{0%,6%{transform:translateY(20px);opacity:0}10%{transform:translateY(20px);opacity:1}20%{transform:translateY(-18px);opacity:1}24%{transform:translateY(-18px);opacity:0}29%{transform:translateY(20px);opacity:0}33%{transform:translateY(20px);opacity:1}43%{transform:translateY(-18px);opacity:1}47%,52%{transform:translateY(-18px);opacity:0}56%{transform:translateY(-18px);opacity:1}66%{transform:translateY(20px);opacity:1}70%{transform:translateY(20px);opacity:0}75%{transform:translateY(-18px);opacity:0}79%{transform:translateY(-18px);opacity:1}89%{transform:translateY(20px);opacity:1}93%,100%{transform:translateY(20px);opacity:0}}
 /* mouse with rolling wheel instead of the finger (fine pointers) */
 .demo-mouse{display:none;position:absolute;inset-inline-end:-13px;bottom:-7px;width:21px;height:33px;border:2px solid var(--bg);border-radius:11px;background:var(--ink);box-shadow:0 8px 18px rgba(35,66,60,.3);z-index:2}
 .demo-mouse .wheel{position:absolute;left:50%;top:5px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--bg);animation:wheelDrop 1.8s ease-in-out infinite}
@@ -259,7 +276,7 @@ body.locked #controls{opacity:0;pointer-events:none}
 .btn-visit{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
 .btn-visit{background:var(--ink);color:var(--bg)}
 
-@media (prefers-reduced-motion:reduce){.item,.streak,.demo-track,.demo-finger,.demo-finger .f-ring,.demo-mouse .wheel,.hint-dots i{animation:none}.demo-finger{opacity:1}.plat-card,.cert-verify,#scrollHint{transition:none}}
+@media (prefers-reduced-motion:reduce){.item,.streak,.demo-track,.demo-finger,.demo-mouse .wheel,.hint-dots i{animation:none}.demo-finger{opacity:1}.plat-card,.cert-verify,#scrollHint{transition:none}}
 @media(max-width:760px){
   #hub,.panel{padding:36px 22px}.tile{width:84px;height:84px}
   .plat-panel{padding:20px 16px 18px}
@@ -334,11 +351,11 @@ body.locked #controls{opacity:0;pointer-events:none}
 <div id="scrollHint">
   <div class="demo-phone" aria-hidden="true">
     <div class="demo-screen"><div class="demo-track">
-      <div class="demo-stop s1"><i></i><i class="short"></i><i></i></div>
-      <div class="demo-stop s2"><div class="cover-block"></div><i class="short"></i></div>
-      <div class="demo-stop s3"><i class="short"></i><div class="tiles"><b></b><b></b><b></b></div></div>
+      <div class="demo-stop s1"><span class="stop-label">الرئيسية</span><i class="name-bar"></i><span class="chips-row"><b></b><b></b></span></div>
+      <div class="demo-stop s2"><span class="stop-label">مشروع</span><div class="cover-block"></div><i class="short"></i></div>
+      <div class="demo-stop s3"><span class="stop-label">أدوات</span><div class="tiles"><b></b><b></b><b></b></div></div>
     </div></div>
-    <span class="demo-finger"><svg viewBox="0 0 56 72" aria-hidden="true"><g transform="rotate(-28 20.5 18)"><rect class="f-fill" x="12.5" y="10" width="16" height="44" rx="8"/><ellipse class="f-nail" cx="20.5" cy="19.5" rx="4.2" ry="5.5"/><path class="f-crease" d="M16 32h9"/><path class="f-crease" d="M16 42h9"/></g><ellipse class="f-fill" cx="25" cy="58" rx="6" ry="9" transform="rotate(24 25 58)"/><ellipse class="f-fill" cx="38" cy="56" rx="15" ry="12.5"/><path class="f-crease" d="M29 53q5 3 10 2"/><path class="f-crease" d="M30 61q5 3 9 2"/><circle class="f-ring" cx="20.5" cy="18" r="11.5"/></svg></span>
+    <span class="demo-finger"><svg viewBox="0 14 64 66" aria-hidden="true"><path class="f-hand" d="M26 49 17 44Q9 42 8 48Q7 54 14 58L24 69Q29 76 37 76h11q9 0 9-9V49q0-4.5-3-4.5t-3 4.5v-2q0-5.5-3.5-5.5T44 47v-3q0-5-4-5t-4 5V30q0-7-5-7t-5 7v19Z"/><path class="f-line" d="M44 47v7M51 49v6"/></svg></span>
     <span class="demo-mouse"><span class="wheel"></span></span>
   </div>
   <div class="hint-text">
@@ -381,7 +398,7 @@ const IMG={
 const T={
 en:{dir:'ltr',logo:'Mohammad Angawi',accentName:'محمد عنقاوي',name:'Mohammad<br>Angawi',
  bio:'HCI student at Umm Al-Qura University, Makkah. I design experiences around people — grounded in user research, tested with real users.',
- chips:['User Research','UX/UI','Prototyping','Usability'],hint:'Scroll to move between sections',hintSub:'Scroll down to begin, back up to return',hintClose:'Close',view:'View case study →',
+ chips:['User Research','UX/UI','Prototyping','Usability'],hint:'Scroll to move between sections',hintSub:'Scroll down to begin, back up to return',hintClose:'Close',hintStops:['Home','Project','Tools'],view:'View case study →',
  achTitle:'Achievements & Experience',
  ach:[['NMKKN UI/UX Bootcamp','2026'],['Kodree UX/UI Curriculum','3 months'],['KAUST Academy','AI Specialization 2026–2027'],['UI Design Camp Supervisor','Volunteering · Computer Club'],['Supervisor, Scientific Committee','Computer Club']],
  toolsTitle:'Tools & Skills',tiles:['Figma','FigJam','Canva','Excel','AI Tools'],
@@ -404,7 +421,7 @@ en:{dir:'ltr',logo:'Mohammad Angawi',accentName:'محمد عنقاوي',name:'Mo
  langBtn:'العربية',dark:'Dark',light:'Light'},
 ar:{dir:'rtl',logo:'محمد عنقاوي',accentName:'Mohammad Angawi',name:'محمد<br>عنقاوي',
  bio:'طالب تفاعل الإنسان مع الحاسب بجامعة أم القرى في مكة. أصمم تجارب حول الإنسان، مبنية على بحث المستخدم ومختبرة مع مستخدمين حقيقيين.',
- chips:['بحث المستخدم','تجربة وواجهة المستخدم','النماذج الأولية','قابلية الاستخدام'],hint:'كل ما تمرّر، تنتقل بين الأقسام',hintSub:'مرّر للأسفل للبدء، وارجع للأعلى للعودة',hintClose:'إغلاق',view:'عرض دراسة الحالة ←',
+ chips:['بحث المستخدم','تجربة وواجهة المستخدم','النماذج الأولية','قابلية الاستخدام'],hint:'كل ما تمرّر، تنتقل بين الأقسام',hintSub:'مرّر للأسفل للبدء، وارجع للأعلى للعودة',hintClose:'إغلاق',hintStops:['الرئيسية','مشروع','أدوات'],view:'عرض دراسة الحالة ←',
  achTitle:'الإنجازات والخبرة',
  ach:[['معسكر UI/UX من نمكّن','2026'],['منهج UX/UI في كودري','٣ أشهر'],['أكاديمية كاوست','تخصص الذكاء الاصطناعي 2026–2027'],['مشرف معسكر تصميم الواجهات','عمل تطوعي مع نادي الحاسبات'],['مشرف في اللجنة العلمية','نادي الحاسبات']],
  toolsTitle:'الأدوات والمهارات',tiles:['Figma','FigJam','Canva','Excel','أدوات الذكاء الاصطناعي'],
@@ -590,6 +607,7 @@ function render(){
  document.getElementById('scrollHintText').textContent=t.hint;
  document.getElementById('scrollHintSub').textContent=t.hintSub;
  document.getElementById('hintClose').setAttribute('aria-label',t.hintClose);
+ document.querySelectorAll('.stop-label').forEach((s,i)=>s.textContent=t.hintStops[i]);
  /* scenery: light bands, streaks, waves, outline words */
  [[-30,-35,-18,90,26],[45,30,-24,80,20],[-60,45,-14,70,18],[20,-70,-20,75,16],[117,141,-16,80,20],[-95,-60,-20,70,18]].forEach(a=>el('',a[0],a[1],a[2],'item band',`width:${a[3]}vw;height:${a[4]}vh`));
  for(let i=0;i<80;i++){const x=Math.random()*320-160,y=Math.random()*320-160;
